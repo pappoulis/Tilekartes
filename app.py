@@ -31,7 +31,7 @@ CHIP_OPTIONS = [
     "Άλλο",
 ]
 
-FONT_OPTIONS = ["Κανονική", "Χοντρή γραφή", "Ψιλή γραφή"]
+FONT_OPTIONS = ["Κανονική", "Χοντρή γραφή", "Ψιλή γραφή", "Άλλη γραφή"]
 ZERO_OPTIONS = ["Κανονικό 0", "Διαγράμμιση στο 0"]
 
 MONTH_MAPPING = {
@@ -174,7 +174,7 @@ filter_zero_slash = st.sidebar.checkbox("Μόνο διαγράμμιση στο 
 
 sort_option = st.sidebar.selectbox(
     "Ταξινόμηση",
-    ["Παλαιότερες", "Νεότερες", "Τίτλος Α-Ω", "Κωδικός", "Γεωργιάδης"],
+    ["Παλαιότερες", "Νεότερες", "Τίτλος Α-Ω", "Κωδικός", "Κρητικός"],
 )
 
 filter_low_mintage = st.sidebar.checkbox("Χαμηλό τιράζ (< 70.000)")
@@ -217,7 +217,7 @@ with st.expander("➕ Νέα Κάρτα", expanded=False):
     col1, col2, col3 = st.columns(3)
     with col1:
       new_code = st.text_input("Κωδικός (π.χ. 95-04)")
-      new_georgiadis = st.text_input("Γεωργιάδης (π.χ. 33)")
+      new_georgiadis = st.text_input("Κρητικός (π.χ. 33)")
       new_title = st.text_input("Τίτλος")
       new_serial = st.text_input("Serial Number / Κ.Α.")
     with col2:
@@ -328,7 +328,7 @@ elif sort_option == "Τίτλος Α-Ω":
   filtered_df = filtered_df.sort_values(by="title", ascending=True)
 elif sort_option == "Κωδικός":
   filtered_df = filtered_df.sort_values(by="code", ascending=True)
-elif sort_option == "Γεωργιάδης":
+elif sort_option == "Κρητικός":
   filtered_df = filtered_df.sort_values(by="georgiadis_code", ascending=True)
 items_per_page = 24
 total_items = len(filtered_df)
@@ -374,7 +374,7 @@ else:
         badge = badge_map.get(cond_str, "")
 
         geo_val = str(row.get("georgiadis_code", "")).strip()
-        geo_label = f" | Γεωργ.: **{geo_val}**" if geo_val else ""
+        geo_label = f" | Κρητ.: **{geo_val}**" if geo_val else ""
 
         variants = []
         chip_val = str(row.get("chip_type", "Κανονικό"))
@@ -404,7 +404,7 @@ else:
         with st.expander("✏️ Επεξεργασία / Διαγραφή", expanded=False):
           with st.form(f"edit_form_{card_id}"):
             e_code = st.text_input("Κωδικός", value=str(row["code"]), key=f"e_code_{card_id}")
-            e_geo = st.text_input("Γεωργιάδης", value=geo_val, key=f"e_geo_{card_id}")
+            e_geo = st.text_input("Κρητικός", value=geo_val, key=f"e_geo_{card_id}")
             e_title = st.text_input("Τίτλος", value=str(row["title"]), key=f"e_title_{card_id}")
             e_sn = st.text_input("Serial Number", value=sn_val, key=f"e_sn_{card_id}")
 
